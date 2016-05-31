@@ -20,8 +20,8 @@ NOTE: When running the application we put the PuTTY shell in full screen mode. T
 If you have trouble viewing these links email ellisbrandon20@tamu.edu to obtain access to view
 
 
-###Design Document
-# Section 1 - Purpose of Project/Sub-System
+#Design Document
+###Section 1 - Purpose of Project/Sub-System
 	
 The purpose of this project is to develop our own relational database management system (RDBMS).This is a database system based off of a variety of basic elements and connections arranged in tables that makes accessing and manipulating this data from a client faster and easier. Databases are used by a large number of people for a variety of applications everyday. Some examples of their uses include stores which must keep inventory of a large number of supplies, the government which must keep a system for citizen records, and multiplayer video games which have to keep track of players and their items.
 
@@ -31,13 +31,13 @@ For the parser we are going to be using a tree implementation because of its rec
 
 Our application is that of a car dealership. Operating a dealership requires records many variables of sales including who purchased what vehicle from which employees and how much they have paid into the car for the proper continued billing. A dealership also usually has some kind of service department, which needs to know specific details about vehicles which the dealership database can provide more fully and accurately than an individual customer usually can. For this reason we connect the entities differently for the individual uses of the data so it can be most conveniently used. An example of some of the uses of our database would be as previously mentioned the recurring monthly bill calculation and the service department vehicle lookup as well as looking up an employee's sales record to review how well they are doing their job and even viewing which cars were sold over the past year to arrange statistics on which models are more popular in the dealership’s area.
 
-# Section 2 - Definitions of High Level entities in Design
+###Section 2 - Definitions of High Level entities in Design
 
 The application is the highest level entity in this design. It will be using the grammar in order to make programming easier for those who wish to use this database management system. At this point the grammar is translated into the Database Manipulation Language (DML), which is the more low level commands that are given to the database engine in order to access it most efficiently. The Database engine then actually manipulates the data structures that are used and executes the relational algebra in order to serve the function the DML has specified. To see an overview of this design refer to the figure below.
 
 ![](http://brandon-ellis.net/CSCE315/Project1/Overall%20Diagram%20HLD.png)
 
-# Section 3 - Definition of Low Level Design for each Entity
+###Section 3 - Definition of Low Level Design for each Entity
 
 ![](http://brandon-ellis.net/CSCE315/Project1/Diagram%20for%20Application.png)
 
@@ -55,7 +55,7 @@ Data will be written to a file which will maintain database persistency every ti
 
 For parsing the input we are going to use the approach of string streams function peek() which peeks at the next character and we will simply be checking for characters or symbols ( *, +, =, etc) when needed. After we get words and symbols created we will have to make sure that the characters read in are actual commands or if the symbols match the symbol that is needed for such command. If we detect that there is a problem with the parsed input we will simply state what was wrong with the command and then state that we will ignore that line of command and continue on to the next lines of commands.
 
-# Section 4 - Benefits, Assumptions, Risks/Issues
+###Section 4 - Benefits, Assumptions, Risks/Issues
 
 Choosing to use vector of vectors is one that will not give us the best runtime for the program but is easiest to understand and read after writing all of the code for it. Some assumptions for this program would be that we will never store too much information that the program would crash because it will run out of memory. Since we know databases are meant for storing large amounts of data a issue we can have is running out of memory, but I believe this depends on what kind of system you are running on. That is why for this implementation we are only opening relations when the user has specified to open it. 
 
